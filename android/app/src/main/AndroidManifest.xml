@@ -9,7 +9,7 @@
 
     <application
         android:label="LookLab"
-        android:icon="@android:drawable/ic_menu_camera"
+        android:icon="@mipmap/ic_launcher"
         android:theme="@style/Theme.LookLab"
         android:hardwareAccelerated="true">
         <activity

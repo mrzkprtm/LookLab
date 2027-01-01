@@ -44,5 +44,5 @@ jobs:
           distribution: temurin
           java-version: 17
           cache: gradle
-      - run: ./gradlew assembleDebug --console=plain
+      - run: ./gradlew assembleRelease --console=plain
         working-directory: android

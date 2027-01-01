@@ -125,7 +125,7 @@ cd android
 ./gradlew assembleDebug
 ```
 
-Use JDK 17 or 21.
+Use JDK 17 to 25, such as the one that comes with Android Studio.
 
 </details>
 
