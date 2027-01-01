@@ -64,7 +64,8 @@ function movement(file) {
 
 before(async () => {
   const sx = '40+round(14*sin(n*0.9))', sy = '30+round(8*cos(n*1.3))'
-  run('-f', 'lavfi', '-i', `testsrc2=s=${W + 80}x${H + 60}:r=${FPS}`, '-vf', `trim=end_frame=1,loop=loop=${N - 1}:size=1,setpts=N/${FPS}/TB,crop=${W}:${H}:${sx}:${sy}`, '-crf', '12', '-pix_fmt', 'yuv420p', clip)
+  // fps at the end: some ffmpeg versions otherwise assume 25 and drop frames
+  run('-f', 'lavfi', '-i', `testsrc2=s=${W + 80}x${H + 60}:r=${FPS}`, '-vf', `trim=end_frame=1,loop=loop=${N - 1}:size=1,setpts=N/${FPS}/TB,crop=${W}:${H}:${sx}:${sy},fps=${FPS}`, '-crf', '12', '-pix_fmt', 'yuv420p', clip)
   server = spawn(process.execPath, ['server/index.mjs'], { env: { ...process.env, API_PORT: String(PORT), TEMP: dir, TMP: dir, TMPDIR: dir } })
   for (let i = 0; i < 100; i++) {
     if (await fetch(`${url}/api/health`).then((r) => r.ok, () => false)) return
