@@ -1,0 +1,99 @@
+@import "tailwindcss";
+@import "@fontsource-variable/inter";
+
+@theme {
+  --font-sans: "Inter Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --color-ink-950: #09090b;
+  --color-ink-900: #111114;
+  --color-ink-850: #16161a;
+  --color-ink-800: #1d1d22;
+  --color-ink-700: #2a2a31;
+  --color-ink-600: #3a3a43;
+  --color-ink-400: #8b8b96;
+  --color-ink-300: #b4b4bd;
+  --color-accent: #ffb547;
+  --color-accent-soft: #ffb54722;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--color-ink-950);
+  color: #f4f4f5;
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* range input */
+input[type="range"].slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 18px;
+  background: transparent;
+  cursor: pointer;
+}
+input[type="range"].slider::-webkit-slider-runnable-track {
+  height: 3px;
+  border-radius: 99px;
+  background: linear-gradient(
+    to right,
+    var(--color-ink-600) 0%,
+    var(--color-ink-600) var(--fill-start, 0%),
+    var(--color-accent) var(--fill-start, 0%),
+    var(--color-accent) var(--fill-end, 0%),
+    var(--color-ink-600) var(--fill-end, 0%)
+  );
+}
+input[type="range"].slider::-moz-range-track {
+  height: 3px;
+  border-radius: 99px;
+  background: var(--color-ink-600);
+}
+input[type="range"].slider::-moz-range-progress {
+  height: 3px;
+  background: var(--color-accent);
+}
+input[type="range"].slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 14px;
+  height: 14px;
+  margin-top: -5.5px;
+  border-radius: 99px;
+  background: #fff;
+  box-shadow: 0 1px 4px rgb(0 0 0 / 0.5);
+  transition: transform 0.1s;
+}
+input[type="range"].slider:active::-webkit-slider-thumb {
+  transform: scale(1.2);
+}
+input[type="range"].slider::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border: 0;
+  border-radius: 99px;
+  background: #fff;
+}
+input[type="range"].hue::-webkit-slider-runnable-track {
+  height: 6px;
+  background: linear-gradient(to right, #f00, #ff0, #0f0, #0ff, #00f, #f0f, #f00);
+}
+input[type="range"].hue::-webkit-slider-thumb {
+  margin-top: -4px;
+}
+
+.scroll-thin {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-ink-700) transparent;
+}
+
+.checker {
+  background-color: #0c0c0f;
+  background-image: radial-gradient(circle at 1px 1px, #ffffff0d 1px, transparent 0);
+  background-size: 18px 18px;
+}

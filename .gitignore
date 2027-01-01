@@ -1,0 +1,27 @@
+node_modules/
+dist/
+*.log
+*.tsbuildinfo
+.env
+.env.*
+.DS_Store
+.idea/
+.vscode/
+.claude/
+
+# Your own photos, videos and presets. Preset files usually belong to whoever made them.
+/samples/
+/presets/
+/src/engine/bundled-presets.json
+/android/app/src/main/assets/looklab/local-presets.json
+
+# Android
+/android/.gradle/
+/android/.kotlin/
+/android/build/
+/android/app/build/
+/android/local.properties
+*.apk
+*.aab
+*.jks
+*.keystore

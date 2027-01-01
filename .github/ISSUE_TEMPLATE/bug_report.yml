@@ -1,0 +1,31 @@
+name: Bug report
+description: Something does not work as it should
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What did you do, what did you expect, and what happened instead? Only attach photos you are happy to make public.
+    validations:
+      required: true
+  - type: dropdown
+    id: part
+    attributes:
+      label: Where?
+      options: [Photo, Video preview, Video export, Preset or LUT import, Android app]
+    validations:
+      required: true
+  - type: input
+    id: env
+    attributes:
+      label: Browser and operating system
+      placeholder: Edge 140 on Windows 11
+    validations:
+      required: true
+  - type: textarea
+    id: log
+    attributes:
+      label: Messages from the terminal
+      description: For export problems. Check for private file names first.
+      render: text
