@@ -40,3 +40,10 @@ After a change in `src/engine`, run `npm run presets` and commit the updated And
 | `API_PORT` | Port of the export server, 8787 by default. The dev page expects 8787 |
 | `FFMPEG_BIN` | Use your own ffmpeg |
 | `LOOKLAB_HOSTS` | Extra host names the export server accepts, separated by commas, if you put it behind a proxy |
+
+## Releasing
+
+1. Update the version in `package.json` and `android/app/build.gradle.kts` (raise `versionCode` too), and add it to `CHANGELOG.md`.
+2. Push and wait for CI.
+3. Build the APK from a **fresh clone**, so that your own git-ignored presets do not end up in it. Set `LOOKLAB_SIGNING` to your signing file and run `./gradlew assembleRelease`.
+4. Publish a GitHub release with the APK and its SHA-256.

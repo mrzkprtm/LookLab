@@ -8,12 +8,14 @@
 Live preview on your GPU, video export with ffmpeg, and nothing leaves your computer.
 
 [![CI](https://github.com/mrzkprtm/LookLab/actions/workflows/ci.yml/badge.svg)](https://github.com/mrzkprtm/LookLab/actions/workflows/ci.yml)
+[![Release](https://img.shields.io/github/v/release/mrzkprtm/LookLab?color=f59e0b)](https://github.com/mrzkprtm/LookLab/releases/latest)
 [![License: MIT](https://img.shields.io/badge/license-MIT-f59e0b)](LICENSE)
 ![WebGL2](https://img.shields.io/badge/WebGL2-live%20preview-990000)
 ![React and TypeScript](https://img.shields.io/badge/React-TypeScript-3178c6?logo=react&logoColor=white)
 ![Android camera](https://img.shields.io/badge/Android-camera%20app-3ddc84?logo=android&logoColor=white)
 
 [**Get started**](#get-started) ·
+[Android app](https://github.com/mrzkprtm/LookLab/releases/latest) ·
 [Looks](#looks) ·
 [Features](#features) ·
 [Privacy](#privacy) ·
@@ -118,14 +120,16 @@ To build your own preset files into the app, put them in `presets/gcam` or `pres
 <summary><b>Android camera</b>: the same looks while you shoot (experimental)</summary>
 <br>
 
-The `android` folder contains a camera app that uses the same shader and presets, live in the viewfinder. It needs Android 10 or newer. There is no ready-made download yet, so build it with Android Studio or:
+The `android` folder contains a camera app that uses the same shader and presets, live in the viewfinder. It asks for the camera and microphone only, and has no internet access.
+
+Download the `.apk` from the [latest release](https://github.com/mrzkprtm/LookLab/releases/latest) and open it on a phone with Android 10 or newer. Android will ask you to allow the install.
+
+To build it yourself, use Android Studio or JDK 17 to 25:
 
 ```bash
 cd android
 ./gradlew assembleDebug
 ```
-
-Use JDK 17 to 25, such as the one that comes with Android Studio.
 
 </details>
 
